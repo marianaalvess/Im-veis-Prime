@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- ...existing code... -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>Imóveis Prime</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+
+  <style>
+    /* Strong override: make the language selector look like a simple modern button */
+    .nav .nav-tools .lang select[data-lang-select],
+    .nav .nav-tools .lang .lang-select{
+      -webkit-appearance: none !important;
+      appearance: none !important;
+
+      width: 100% !important;           /* mobile: full width */
+      max-width: 100% !important;
+      min-width: 88px;
+
+      height: 40px;
+      padding: 0 2.2rem 0 .9rem !important;
+
+      border-radius: 999px !important;
+      border: 1px solid rgba(22, 19, 17, .18) !important;
+      background-color: rgba(255,255,255,.65) !important;
+      color: rgba(22, 19, 17, .92) !important;
+
+      font: inherit !important;
+      font-weight: 600;
+      letter-spacing: .02em;
+      line-height: 1;
+
+      box-shadow: none !important;
+      outline: none !important;
+      cursor: pointer;
+
+      /* subtle chevron */
+      background-image:
+        linear-gradient(45deg, transparent 50%, rgba(22,19,17,.7) 50%),
+        linear-gradient(135deg, rgba(22,19,17,.7) 50%, transparent 50%);
+      background-position:
+        calc(100% - 14px) 55%,
+        calc(100% - 9px) 55%;
+      background-size: 6px 6px, 6px 6px;
+      background-repeat: no-repeat;
+    }
+
+    .nav .nav-tools .lang select[data-lang-select]:hover,
+    .nav .nav-tools .lang .lang-select:hover{
+      border-color: rgba(22, 19, 17, .26) !important;
+      background-color: rgba(255,255,255,.85) !important;
+    }
+
+    .nav .nav-tools .lang select[data-lang-select]:focus-visible,
+    .nav .nav-tools .lang .lang-select:focus-visible{
+      border-color: rgba(176, 138, 58, .65) !important;
+      box-shadow: 0 0 0 4px rgba(176, 138, 58, .18) !important;
+    }
+
+    /* desktop: compact (not full width) */
+    @media (min-width: 900px){
+      .nav .nav-tools .lang select[data-lang-select],
+      .nav .nav-tools .lang .lang-select{
+        width: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- =========================
+       HEADER / NAV
+       ========================= -->
+  <header class="site-header" data-elevate>
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Imóveis Prime</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <button class="nav-toggle" type="button"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="nav-panel"
+          data-nav-toggle>
+          <span class="nav-toggle-bars" aria-hidden="true"></span>
+        </button>
+
+        <div class="nav-panel" id="nav-panel" data-nav-panel>
+          <ul class="nav-links">
+            <li><a href="#properties" data-i18n="nav.properties">Properties</a></li>
+            <li><a href="#about" data-i18n="nav.about">About</a></li>
+            <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+          </ul>
+
+          <div class="nav-tools">
+            <label class="lang" aria-label="Language">
+              <span class="sr-only" data-i18n="nav.language">Language</span>
+              <select class="lang-select" data-lang-select>
+                <option value="en">EN</option>
+                <option value="pt">PT</option>
+                <option value="es">ES</option>
+                <option value="fr">FR</option>
+              </select>
+            </label>
+
+            <a class="btn btn-outline" href="#contact" data-i18n="nav.book">Book a visit</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- =========================
+         HERO
+         ========================= -->
+    <section class="hero" aria-label="Hero">
+      <div class="hero-media" role="img" aria-label="Luxury property background image"></div>
+
+      <div class="container hero-content">
+        <p class="eyebrow" data-i18n="hero.eyebrow">Curatorship • Discretion • Prestige</p>
+        <h1 class="hero-title">
+          <span data-i18n="hero.titleA">Properties of</span>
+          <em data-i18n="hero.titleB">True Value</em>
+        </h1>
+        <p class="hero-sub" data-i18n="hero.sub">
+          Private selection of timeless homes and discreet advisory.
+        </p>
+
+        <div class="hero-cta">
+          <a class="btn" href="#properties" data-i18n="hero.ctaPrimary">View portfolio</a>
+          <a class="btn btn-ghost" href="#about" data-i18n="hero.ctaSecondary">Our philosophy</a>
+        </div>
+
+        <div class="hero-kpis" aria-label="Highlights">
+          <div class="kpi" data-reveal>
+            <div class="kpi-value">15+</div>
+            <div class="kpi-label" data-i18n="hero.kpi1">Years of trust</div>
+          </div>
+          <div class="kpi" data-reveal>
+            <div class="kpi-value">100%</div>
+            <div class="kpi-label" data-i18n="hero.kpi2">Client discretion</div>
+          </div>
+          <div class="kpi" data-reveal>
+            <div class="kpi-value">24h</div>
+            <div class="kpi-label" data-i18n="hero.kpi3">Fast response</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         PROPERTIES / PORTFOLIO
+         ========================= -->
+    <section class="section" id="properties">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-eyebrow" data-i18n="properties.eyebrow">Private selection</p>
+          <h2 class="section-title" data-i18n="properties.title">Properties in Portfolio</h2>
+          <p class="section-sub" data-i18n="properties.sub">A refined shortlist — updated on request.</p>
+        </header>
+
+        <div class="grid cards">
+          <!-- Card 1 -->
+          <article class="card" data-reveal>
+            <div class="card-media" style="background-image:url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=70');"></div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="pill" data-i18n="properties.tag1">Coastal</span>
+                <span class="pill">T4</span>
+              </div>
+              <h3 class="card-title" data-i18n="properties.p1.title">Villa with Pool</h3>
+              <p class="card-loc" data-i18n="properties.p1.loc">Cascais, Portugal</p>
+              <div class="card-foot">
+                <strong class="price">€2,500,000</strong>
+                <a class="link" href="#contact" data-i18n="properties.request">Request details</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="card" data-reveal>
+            <div class="card-media" style="background-image:url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1200&q=70');"></div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="pill" data-i18n="properties.tag2">Urban</span>
+                <span class="pill">T3</span>
+              </div>
+              <h3 class="card-title" data-i18n="properties.p2.title">Penthouse View Trip</h3>
+              <p class="card-loc" data-i18n="properties.p2.loc">Lisbon, Portugal</p>
+              <div class="card-foot">
+                <strong class="price">€4,200,000</strong>
+                <a class="link" href="#contact" data-i18n="properties.request">Request details</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="card" data-reveal>
+            <div class="card-media" style="background-image:url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=70');"></div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="pill" data-i18n="properties.tag3">Estate</span>
+                <span class="pill">Land</span>
+              </div>
+              <h3 class="card-title" data-i18n="properties.p3.title">Classic Historic Farm</h3>
+              <p class="card-loc" data-i18n="properties.p3.loc">Sintra, Portugal</p>
+              <div class="card-foot">
+                <strong class="price">€7,800,000</strong>
+                <a class="link" href="#contact" data-i18n="properties.request">Request details</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="card" data-reveal>
+            <div class="card-media" style="background-image:url('https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?auto=format&fit=crop&w=1200&q=70');"></div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="pill" data-i18n="properties.tag4">Riverside</span>
+                <span class="pill">T2</span>
+              </div>
+              <h3 class="card-title" data-i18n="properties.p4.title">Palace View of Douro</h3>
+              <p class="card-loc" data-i18n="properties.p4.loc">Porto, Portugal</p>
+              <div class="card-foot">
+                <strong class="price">€3,100,000</strong>
+                <a class="link" href="#contact" data-i18n="properties.request">Request details</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         ABOUT / PHILOSOPHY
+         ========================= -->
+    <section class="section section-alt" id="about">
+      <div class="container split">
+        <div class="split-media" data-reveal>
+          <div class="photo" role="img" aria-label="Warm interior photo"></div>
+        </div>
+
+        <div class="split-content" data-reveal>
+          <p class="section-eyebrow" data-i18n="about.eyebrow">Our purpose</p>
+          <h2 class="section-title" data-i18n="about.title">Guardians of Legacy</h2>
+          <p class="section-sub" data-i18n="about.sub">
+            We preserve family heritage with discretion, precision, and timeless standards.
+          </p>
+
+          <ul class="checks">
+            <li data-i18n="about.b1">Absolute discretion in high-value assets</li>
+            <li data-i18n="about.b2">Personalized assessment and pricing strategy</li>
+            <li data-i18n="about.b3">End-to-end assistance, from screening to closing</li>
+          </ul>
+
+          <a class="btn" href="#contact" data-i18n="about.cta">Learn our method</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         TESTIMONIALS
+         ========================= -->
+    <section class="section" id="testimonials">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-eyebrow" data-i18n="testimonials.eyebrow">Your heritage</p>
+          <h2 class="section-title" data-i18n="testimonials.title">Established Confidence</h2>
+        </header>
+
+        <div class="grid quotes">
+          <figure class="quote" data-reveal>
+            <figcaption class="stars" aria-hidden="true">★★★★★</figcaption>
+            <blockquote data-i18n="testimonials.q1">“A discreet and impeccable process from first call to signing.”</blockquote>
+            <p class="quote-by">— <span data-i18n="testimonials.a1">Filomena P.</span></p>
+          </figure>
+
+          <figure class="quote" data-reveal>
+            <figcaption class="stars" aria-hidden="true">★★★★★</figcaption>
+            <blockquote data-i18n="testimonials.q2">“They understood our needs instantly and protected our privacy throughout.”</blockquote>
+            <p class="quote-by">— <span data-i18n="testimonials.a2">Ivo N.</span></p>
+          </figure>
+
+          <figure class="quote" data-reveal>
+            <figcaption class="stars" aria-hidden="true">★★★★★</figcaption>
+            <blockquote data-i18n="testimonials.q3">“We found the perfect property with calm guidance and clear communication.”</blockquote>
+            <p class="quote-by">— <span data-i18n="testimonials.a3">Carla M.</span></p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         FAQ
+         ========================= -->
+    <section class="section section-alt" id="faq">
+      <div class="container">
+        <header class="section-head">
+          <h2 class="section-title" data-i18n="faq.title">Common Questions</h2>
+          <p class="section-sub" data-i18n="faq.sub">Direct answers. Discreet process.</p>
+        </header>
+
+        <div class="accordion" data-accordion>
+          <details class="acc" data-reveal>
+            <summary>
+              <span data-i18n="faq.q1">What is the valuation process?</span>
+              <span class="acc-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="acc-body" data-i18n="faq.a1">
+              We combine comparable analysis, market momentum, and on-site technical review.
+            </div>
+          </details>
+
+          <details class="acc" data-reveal>
+            <summary>
+              <span data-i18n="faq.q2">How do you ensure client privacy?</span>
+              <span class="acc-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="acc-body" data-i18n="faq.a2">
+              We use private viewings, vetted counterparties, and need-to-know documentation flow.
+            </div>
+          </details>
+
+          <details class="acc" data-reveal>
+            <summary>
+              <span data-i18n="faq.q3">Do you work with international clients?</span>
+              <span class="acc-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="acc-body" data-i18n="faq.a3">
+              Yes. We support multilingual communication and coordinate remote steps securely.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         CONTACT
+         ========================= -->
+    <section class="section contact" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-card" data-reveal>
+          <h2 class="section-title" data-i18n="contact.title">Correspondence</h2>
+          <p class="contact-line"><span class="muted" data-i18n="contact.addrLabel">Address:</span> <span data-i18n="contact.addr">Avenida da Liberdade, 10 — Lisboa</span></p>
+          <p class="contact-line"><span class="muted">Email:</span> <a href="mailto:hello@imoveisprime.example">hello@imoveisprime.example</a></p>
+          <p class="contact-line"><span class="muted" data-i18n="contact.phoneLabel">Phone:</span> <a href="tel:+351000000000">+351 000 000 000</a></p>
+          <p class="fine" data-i18n="contact.note">For confidentiality, details are shared after initial screening.</p>
+        </div>
+
+        <form class="form" data-reveal>
+          <h3 class="form-title" data-i18n="contact.formTitle">Private Consultation</h3>
+
+          <div class="form-row">
+            <label>
+              <span data-i18n="contact.name">Name</span>
+              <input type="text" name="name" autocomplete="name" required />
+            </label>
+
+            <label>
+              <span data-i18n="contact.email">Email</span>
+              <input type="email" name="email" autocomplete="email" required />
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label>
+              <span data-i18n="contact.phone">Phone</span>
+              <input type="tel" name="phone" autocomplete="tel" />
+            </label>
+
+            <label>
+              <span data-i18n="contact.intent">Intent</span>
+              <select name="intent">
+                <option value="buy" data-i18n="contact.intentBuy">Buy</option>
+                <option value="sell" data-i18n="contact.intentSell">Sell</option>
+                <option value="invest" data-i18n="contact.intentInvest">Invest</option>
+              </select>
+            </label>
+          </div>
+
+          <label>
+            <span data-i18n="contact.message">Message</span>
+            <textarea name="message" rows="4" placeholder="..." required></textarea>
+          </label>
+
+          <button class="btn btn-wide" type="submit" data-i18n="contact.send">Send message</button>
+          <p class="fine" data-i18n="contact.disclaimer">Demo form (no backend). Connect to your API/email service.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================
+       FOOTER
+       ========================= -->
+  <footer class="footer" aria-label="Footer">
+    <div class="container footer-top">
+      <div class="footer-brand">
+        <div class="brand brand-footer">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-name">Imóveis Prime</span>
+        </div>
+        <p class="fine footer-tagline" data-i18n="footer.tagline">Consultoria discreta para património intemporal.</p>
+      </div>
+
+      <nav class="footer-col" aria-label="Footer sitemap">
+        <h3 class="footer-title">Mapa do site</h3>
+        <ul class="footer-links" role="list">
+          <li><a href="#properties" data-i18n="nav.properties">Propriedades</a></li>
+          <li><a href="#about" data-i18n="nav.about">Sobre</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-col">
+        <h3 class="footer-title">Contacto</h3>
+        <ul class="footer-meta" role="list">
+          <li data-icon="mail">
+            <span class="meta-k">Email</span>
+            <a class="meta-v" href="mailto:hello@imoveisprime.example">hello@imoveisprime.example</a>
+          </li>
+          <li data-icon="phone">
+            <span class="meta-k">Telefone</span>
+            <a class="meta-v" href="tel:+351000000000">+351 000 000 000</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-title">Legal</h3>
+        <ul class="footer-links" role="list">
+          <li><a href="#top">Política de Privacidade</a></li>
+          <li><a href="#top">Termos</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <small class="fine">© <span data-year></span> Imóveis Prime — Todos os direitos reservados.</small>
+        <small class="fine footer-note">Informação indicativa. Detalhes após triagem.</small>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./script.js" defer></script>
+</body>
+</html>
